@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 'Exo 2',system-ui,sans-serif}
 h1,h2,h3{font-style:italic;font-weight:800;line-height:1.1;margin:0}a{color:inherit}
 .w{max-width:960px;margin:0 auto;padding:0 20px}nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:960px;margin:auto}
-nav img{height:54px}.btn{display:inline-block;background:var(--bl);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px 'Exo 2',sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;background:var(--bl);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px 'Exo 2',sans-serif;text-decoration:none;cursor:pointer}
 .btn.g{background:#25d366}.btn.o{background:none;border:1px solid var(--bd);color:var(--mu)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .hero{padding:44px 0 36px}.hero h1{font-size:clamp(34px,8vw,60px)}.hero h1 span{color:var(--bl)}.hero p{color:var(--mu);max-width:520px;margin:16px 0 24px}.row{display:flex;gap:12px;flex-wrap:wrap}
 section{padding:36px 0}h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}.sub{color:var(--mu);margin:0 0 22px}
@@ -15,7 +15,7 @@ label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}input,selec
 footer{border-top:1px solid var(--bd);padding:24px 0;color:var(--mu);font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
 .sc{overflow-x:auto}.msg{margin-top:12px;color:#7dd3a0}.err{color:#ff8a8a}.hide{display:none}
 .bars{display:flex;gap:6px;margin-bottom:18px}.bars i{flex:1;height:4px;border-radius:4px;background:var(--bd)}.bars i.on{background:var(--bl)}.big{background:#070b14;border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:28px;font:600 20px 'Exo 2',sans-serif;cursor:pointer}.big:hover,.opt:hover{border-color:var(--bl)}.opt{text-align:left;background:#070b14;border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:16px;font:inherit;cursor:pointer}.tg{display:flex;margin:14px 0 8px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.tg button{flex:1;background:none;border:0;color:var(--mu);padding:9px;font:inherit;cursor:pointer}.tg button.on{background:var(--bl);color:#fff}.li{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mu)}.li li{padding:7px 0;border-bottom:1px solid var(--bd)}.li li:before{content:'✓ ';color:#3ddc97}.li.x li:before{content:'✕ ';color:#ff6b81}.lg{font:800 italic 28px 'Exo 2',sans-serif;letter-spacing:1px}.lg b{color:var(--bl)}</style></head><body>
-<nav><a href="#"><span class="lg">DRY <b>SHINE</b></span></a><a class="btn o" href="#admin">Admin</a></nav>
+<nav><a href="#"><span class="lg">DRY <b>SHINE</b></span></a></nav>
 
 <main id="site"><div class="w">
 <div class="hero"><h1>Your ride, washed<br>right where it's <span>parked.</span></h1><p>Waterless car and bike wash at your doorstep in about 30 minutes. Eco-friendly, no hose, no hassle. Pay after the service.</p>
@@ -44,50 +44,57 @@ footer{border-top:1px solid var(--bd);padding:24px 0;color:var(--mu);font-size:1
 <details><summary>How do I pay?</summary><p>UPI, cash, or pay after the service.</p></details>
 <details><summary>Do I need to be there?</summary><p>Not always. If the vehicle is accessible and unlocked, we can finish without you.</p></details>
 <details><summary>Something went wrong?</summary><p>Message us on WhatsApp with photos and we'll fix it.</p></details></section>
-</div><footer><div class="w">© 2026 Dry Shine. All rights reserved. · <a href="#admin">Admin login</a></div></footer></main>
+</div><footer><div class="w">© 2026 Dry Shine. All rights reserved.</div></footer></main>
 
 <main id="admin" class="hide"><div class="w" style="padding-top:20px"><a class="btn o" href="#">← Back to site</a>
-<section id="lg"><h2>Admin</h2><p class="sub" id="lgm">Checking access…</p></section>
-<section id="dash" class="hide"><h2>Prices and details</h2><p class="sub">Edit and save. The website updates for everyone.</p><div class="card" id="ed"></div>
+<section id="lg"><h2>Admin login</h2><div class="card" style="max-width:380px"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="dryshineofficial@gmail.com"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p><button class="btn" id="li" type="button">Log in</button></p><div id="lm" class="err"></div></div></section>
+<section id="dash" class="hide"><div class="row" style="justify-content:space-between;align-items:center"><h2>Prices and details</h2><button class="btn o" id="out" type="button">Log out</button></div><p class="sub">Edit and save. The website updates for everyone.</p><div class="card" id="ed"></div>
 <p class="row"><button class="btn o" id="add" type="button">Add service</button><button class="btn" id="save" type="button">Save changes</button></p><div id="sm" class="msg"></div>
 <h2 style="margin-top:36px">Orders</h2><div class="card sc"><table><thead><tr><th>When</th><th>Customer</th><th>Service</th><th>Status</th></tr></thead><tbody id="ob"></tbody></table><p id="oe" class="sub"></p></div></section></div></main>
 
-<script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyCL79X7RfOXPKY4qQyqrvN91nxyk_HHGz4",authDomain:"dryshine-c2705.firebaseapp.com",projectId:"dryshine-c2705",appId:"1:813249383664:web:db5e46e3e9c1b421798635"});
+const db=getFirestore(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
-let cfg={wa:'919999999999',services:[
+const ADMIN='dryshineofficial@gmail.com';
+let cfg={wa:'919902548328',services:[
 {veh:'car',name:'Full Body Wash',price:249,mins:50,desc:'Complete exterior shine plus a deep interior refresh.',inc:['Exterior foam soak','Streak-free glass and mirrors','Tyre cleaning and shine','Full interior vacuum','Dashboard and seat conditioning','Floor mat deep clean'],exc:['Underbody wash','Ceramic coat polish']},
 {veh:'car',name:'Foam Wash',price:179,mins:30,desc:'Deep foam soak with a spotless microfibre finish.',inc:['Surface dust removal','5-minute deep foam soak','Wet and dry microfibre finish','Glass clean','Tyre cleaning and shine'],exc:['Interior vacuum','Underbody wash']},
 {veh:'car',name:'Waterless / Eco Wash',price:149,mins:25,desc:'Zero-hose clean using eco-friendly waterless products.',inc:['Waterless spray and wipe','Microfibre finish','Glass clean','Plastic and fibre polish'],exc:['Interior vacuum','Heavy mud removal']},
 {veh:'car',name:'Interior Dry Cleaning',price:199,mins:40,desc:'Deep clean for everything inside your car.',inc:['Full interior vacuum','Dashboard and seat conditioning','Door and boot edge detail','Floor mat deep clean'],exc:['Exterior wash','Underbody wash']},
 {veh:'bike',name:'Bike Wash',price:79,mins:20,desc:'Quick, thorough clean for your two-wheeler.',inc:['Surface dust removal','Full-body foam wash','Eco-friendly low-water rinse','500 GSM microfibre dry','Tyre detailing and clean','Plastic and fibre parts polish'],exc:['Underbody deep clean','Engine bay detailing']}]};
-let db=null,user=null,unsub=null;
+let me=null,unsub=null,sel={v:null,i:null};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>'https://wa.me/'+String(cfg.wa).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
 function render(){
  $('plans').innerHTML=cfg.services.map(s=>`<div class="card"><h3>${esc(s.name)}<span class="pill">${esc(s.mins)} mins</span></h3><div class="price">₹${esc(s.price)}</div><p>${esc(s.desc)}</p><div class="tg"><button class="on" data-t="i" type="button">Included</button><button data-t="x" type="button">Not included</button></div><ul class="li" data-l="i">${(s.inc||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="li x hide" data-l="x">${(s.exc||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-
- const wa='https://wa.me/'+String(cfg.wa).replace(/\D/g,'')+'?text='+encodeURIComponent('Hello Dry Shine, I want to book a wash');$('wa1').href=wa;
+ $('wa1').href=wa('Hello Dry Shine, I want to book a wash');
 }
 function editor(){ $('ed').innerHTML=`<label>WhatsApp number (with country code)</label><input id="e_wa" value="${esc(cfg.wa)}">`+cfg.services.map((s,i)=>`<hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><label>Service name</label><input data-i="${i}" data-k="name" value="${esc(s.name)}"><label>Price (₹)</label><input data-i="${i}" data-k="price" type="number" value="${esc(s.price)}"><label>Minutes</label><input data-i="${i}" data-k="mins" type="number" value="${esc(s.mins)}"><label>Description</label><input data-i="${i}" data-k="desc" value="${esc(s.desc)}"><label>Vehicle (car or bike)</label><input data-i="${i}" data-k="veh" value="${esc(s.veh||'car')}"><label>Included (comma separated)</label><input data-i="${i}" data-k="inc" value="${esc((s.inc||[]).join(', '))}"><label>Not included (comma separated)</label><input data-i="${i}" data-k="exc" value="${esc((s.exc||[]).join(', '))}"><p><button class="btn o" data-del="${i}" type="button">Remove</button></p>`).join('')}
 function pull(){cfg.wa=$('e_wa').value;document.querySelectorAll('[data-k]').forEach(e=>{const s=cfg.services[e.dataset.i],k=e.dataset.k;s[k]=(k==='price'||k==='mins')?Number(e.value)||0:(k==='inc'||k==='exc')?e.value.split(',').map(x=>x.trim()).filter(Boolean):e.value})}
 $('ed').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!==undefined){pull();cfg.services.splice(i,1);editor()}});
 $('add').onclick=()=>{pull();cfg.services.push({veh:'car',name:'New service',price:0,mins:30,desc:'',inc:[],exc:[]});editor()};
-$('save').onclick=async()=>{pull();try{await db.doc('site/config').set(cfg);render();$('sm').textContent='Saved.'}catch(e){$('sm').innerHTML='<span class="err">Could not save.</span>'}};
+$('save').onclick=async()=>{pull();try{await setDoc(doc(db,'site','config'),cfg);render();$('sm').textContent='Saved. The website is updated.'}catch(e){$('sm').innerHTML='<span class="err">Could not save. Log in again.</span>'}};
+$('li').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);$('lm').textContent='';$('pw').value=''}catch(e){$('lm').textContent='Wrong email or password.'}};
+$('out').onclick=()=>signOut(auth);
 $('go').onclick=async()=>{const s=cfg.services[sel.i]||{},o={name:$('n').value.trim(),phone:$('p').value.trim(),addr:$('a').value.trim(),service:s.name,price:s.price,when:$('d').value,status:'New',at:Date.now()};
  if(!o.name||!o.phone||!o.addr){$('bm').innerHTML='<span class="err">Please fill name, phone and address.</span>';return}
- const text=`Hello Dry Shine, I want to book ${o.service} (₹${o.price}). Name: ${o.name}. Address: ${o.addr}. Time: ${o.when||'ASAP'}`;
- try{if(!db)throw 0;await db.collection('orders').doc('o'+o.at).set(o);$('bm').textContent='Booking received! We will contact you shortly.'}catch(e){$('bm').innerHTML='Opening WhatsApp to complete your booking…';location.href='https://wa.me/'+String(cfg.wa).replace(/\D/g,'')+'?text='+encodeURIComponent(text)}};
-function orders(){ if(unsub)return;unsub=db.collection('orders').onSnapshot(q=>{const r=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);$('oe').textContent=r.length?'':'No orders yet.';
+ const t=`Hello Dry Shine, I want to book ${o.service} (₹${o.price}). Name: ${o.name}. Address: ${o.addr}. Time: ${o.when||'ASAP'}`;
+ try{await setDoc(doc(db,'orders','o'+Date.now()+Math.random().toString(36).slice(2,6)),o);$('bm').innerHTML='Booking received! We will contact you shortly.<br><a class="btn g" style="margin-top:10px" href="'+wa(t)+'">Also send on WhatsApp</a>'}catch(e){location.href=wa(t)}};
+function orders(){ if(unsub)return;unsub=onSnapshot(collection(db,'orders'),q=>{const r=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);$('oe').textContent=r.length?'':'No orders yet.';
  $('ob').innerHTML=r.map(o=>`<tr><td>${esc(new Date(o.at).toLocaleString())}<br>${esc(o.when||'ASAP')}</td><td>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.addr)}</td><td>${esc(o.service)}<br>₹${esc(o.price)}</td><td><select data-o="${esc(o.id)}">${['New','On the way','Done','Cancelled'].map(x=>`<option${x===o.status?' selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')},()=>{})}
-$('ob').addEventListener('change',e=>{const id=e.target.dataset.o;if(id)db.doc('orders/'+id).update({status:e.target.value})});
-async function route(){const a=location.hash==='#admin';$('admin').classList.toggle('hide',!a);$('site').classList.toggle('hide',a);if(!a)return;
- const ok=user&&db&&await user.canEdit();$('lg').classList.toggle('hide',!!ok);$('dash').classList.toggle('hide',!ok);
- if(ok){editor();orders()}else $('lgm').textContent=db?'Sign in with the owner account to manage prices and orders.':'Admin works when this page is opened signed in to the owner account.'}
-let sel={v:null,i:null};
+$('ob').addEventListener('change',e=>{const id=e.target.dataset.o;if(id)updateDoc(doc(db,'orders',id),{status:e.target.value})});
+function route(){const a=location.hash==='#admin';$('admin').classList.toggle('hide',!a);$('site').classList.toggle('hide',a);if(!a)return;
+ $('lg').classList.toggle('hide',!!me);$('dash').classList.toggle('hide',!me);if(me){editor();orders()}}
 function step(n){['st1','st2','st3'].forEach((id,k)=>$(id).classList.toggle('hide',k!==n-1));document.querySelectorAll('#bars i').forEach((b,k)=>b.classList.toggle('on',k<n))}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sel.v=b.dataset.v;$('opts').innerHTML=cfg.services.map((s,i)=>s.veh===sel.v?`<button class="opt" data-i="${i}" type="button"><b>${esc(s.name)}</b> <span class="pill">${esc(s.mins)} mins</span><br>₹${esc(s.price)}</button>`:'').join('');step(2)});
 $('opts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;sel.i=+b.dataset.i;const s=cfg.services[sel.i];$('sum').textContent=s.name+' – ₹'+s.price;step(3)};
 $('b2').onclick=()=>step(1);$('b3').onclick=()=>step(2);
 $('plans').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const c=e.target.closest('.card');c.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b===e.target));c.querySelectorAll('[data-l]').forEach(l=>l.classList.toggle('hide',l.dataset.l!==t))};
 addEventListener('hashchange',route);render();route();
-(async()=>{try{user=await claude.use('user');db=await claude.use('db');if(db){const s=await db.doc('site/config').get();if(s.exists&&s.data().services){cfg=s.data();render()}}}catch(e){}route()})();
+onAuthStateChanged(auth,u=>{if(u&&(u.email||'').toLowerCase()!==ADMIN){signOut(auth);return}me=u;if(!u&&unsub){unsub();unsub=null}route()});
+getDoc(doc(db,'site','config')).then(s=>{if(s.exists()&&s.data().services){cfg=s.data();render()}}).catch(()=>{});
 </script></body></html>
