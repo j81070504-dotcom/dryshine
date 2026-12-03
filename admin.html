@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Dry Shine Admin</title><meta name="robots" content="noindex"><meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,800&display=swap">
+<style>:root{--bg:#05070d;--card:#0d1320;--tx:#f2f6ff;--mu:#9db0d0;--bl:#1e7bff;--bd:#1c2840;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 'Exo 2',system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+.hide{display:none!important}.lg{font:800 italic 22px 'Exo 2',sans-serif}.lg b{color:var(--bl)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:#05070dee;backdrop-filter:blur(10px);z-index:5}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 110px}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{display:inline-block;background:var(--bl);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:600 14px 'Exo 2',sans-serif;text-decoration:none;cursor:pointer}.btn.sm{padding:8px 12px;font-size:13px}.btn.g{background:#25d366}.btn.o{background:none;border:1px solid var(--bd);color:var(--mu)}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}input,select,textarea{width:100%;background:#070b14;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:11px;font:inherit}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h2{font:800 italic 22px 'Exo 2',sans-serif;margin:4px 0 12px}.sub{color:var(--mu);font-size:13px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font:800 italic 24px 'Exo 2',sans-serif;color:var(--bl)}.stat span{font-size:12px;color:var(--mu)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.chip{flex:none;background:none;border:1px solid var(--bd);color:var(--mu);border-radius:99px;padding:7px 14px;font:inherit;cursor:pointer}.chip.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.o p{margin:4px 0;color:var(--mu);font-size:14px}.tag{font-size:12px;border-radius:99px;padding:2px 10px}
+.t-n{background:#1e7bff33;color:#8ebaff}.t-w{background:#f5a62333;color:#ffc766}.t-d{background:#25d36633;color:#6ff0a0}.t-c{background:#ff6b8133;color:#ff9aab}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.acts select{width:auto;flex:1;min-width:130px}
+details summary{cursor:pointer;font-weight:600}.err{color:#ff8a8a;font-size:13px}.msg{color:#7dd3a0;font-size:14px;margin-top:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#05070df5;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}.tabs button{flex:1;background:none;border:0;color:var(--mu);padding:12px 4px;font:600 13px 'Exo 2',sans-serif;cursor:pointer}.tabs button.on{color:var(--bl)}
+#login{max-width:380px;margin:12vh auto 0;padding:0 16px}</style></head><body>
+
+<div id="login"><div class="card"><div class="lg" style="font-size:30px;margin-bottom:6px">DRY <b>SHINE</b></div><p class="sub">Admin login. You stay signed in on this device.</p>
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" value="dryshineofficial@gmail.com"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="btn" id="li" type="button" style="width:100%">Log in</button></p><div id="lm" class="err"></div></div></div>
+
+<div id="app" class="hide">
+<header><span class="lg">DRY <b>SHINE</b> <span style="font-size:13px;color:var(--mu);font-style:normal;font-weight:400">Admin</span></span><button class="btn sm hide" id="inst" type="button">Install app</button></header>
+<div class="wrap">
+<section id="t-orders"><div class="stats"><div class="stat"><b id="s_new">0</b><span>New</span></div><div class="stat"><b id="s_today">0</b><span>Today</span></div><div class="stat"><b id="s_rev">₹0</b><span>Revenue (done)</span></div></div>
+<div class="chips" id="chips"></div><div id="list"></div><p id="oe" class="sub"></p></section>
+
+<section id="t-services" class="hide"><h2>Services and prices</h2><p class="sub">Tap a service to edit it. Remember to save.</p><div id="svc"></div>
+<p><button class="btn o" id="add" type="button">+ Add service</button> <button class="btn" id="save" type="button">Save changes</button></p><div id="sm" class="msg"></div></section>
+
+<section id="t-settings" class="hide"><h2>Settings</h2><div class="card"><label for="wa">WhatsApp number (with country code)</label><input id="wa" inputmode="numeric"><p><button class="btn" id="save2" type="button">Save</button></p><div id="sm2" class="msg"></div></div>
+<div class="card"><b>Install this app</b><p class="sub">Tap the browser menu ⋮, then <b>Add to Home screen</b> or <b>Install app</b>. It opens like a normal app and keeps you signed in.</p></div>
+<div class="card"><button class="btn o" id="out" type="button">Log out</button></div></section>
+</div>
+<nav class="tabs"><button class="on" data-tab="orders" type="button">📦 Orders</button><button data-tab="services" type="button">🛠 Services</button><button data-tab="settings" type="button">⚙️ Settings</button></nav></div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,setPersistence,browserLocalPersistence,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyCL79X7RfOXPKY4qQyqrvN91nxyk_HHGz4",authDomain:"dryshine-c2705.firebaseapp.com",projectId:"dryshine-c2705",appId:"1:813249383664:web:db5e46e3e9c1b421798635"});
+const db=getFirestore(app),auth=getAuth(app);try{await setPersistence(auth,browserLocalPersistence)}catch(e){}
+const $=id=>document.getElementById(id),ADMIN='dryshineofficial@gmail.com',ST=['New','On the way','Done','Cancelled'],TC={'New':'t-n','On the way':'t-w','Done':'t-d','Cancelled':'t-c'};
+/* installable app: manifest + icon made on the fly */
+function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,n,n);x.fillStyle='#1e7bff';x.font=`italic 800 ${n*.42}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('DS',n/2,n/2);return c.toDataURL('image/png')}
+{const base=location.origin+location.pathname.replace(/[^/]*$/,'');const m={name:'Dry Shine Admin',short_name:'DS Admin',start_url:base+'admin.html',scope:base,display:'standalone',background_color:'#05070d',theme_color:'#05070d',icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+const a=document.createElement('link');a.rel='apple-touch-icon';a.href=icon(180);document.head.appendChild(a)}
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').classList.remove('hide')});
+$('inst').onclick=()=>{if(dp){dp.prompt();dp=null;$('inst').classList.add('hide')}};
+let cfg={wa:'919902548328',services:[
+{veh:'car',name:'Full Body Wash',price:249,mins:50,desc:'Complete exterior shine plus a deep interior refresh.',inc:['Exterior foam soak','Streak-free glass and mirrors','Tyre cleaning and shine','Full interior vacuum','Dashboard and seat conditioning','Floor mat deep clean'],exc:['Underbody wash','Ceramic coat polish']},
+{veh:'car',name:'Foam Wash',price:179,mins:30,desc:'Deep foam soak with a spotless microfibre finish.',inc:['Surface dust removal','5-minute deep foam soak','Wet and dry microfibre finish','Glass clean','Tyre cleaning and shine'],exc:['Interior vacuum','Underbody wash']},
+{veh:'car',name:'Waterless / Eco Wash',price:149,mins:25,desc:'Zero-hose clean using eco-friendly waterless products.',inc:['Waterless spray and wipe','Microfibre finish','Glass clean','Plastic and fibre polish'],exc:['Interior vacuum','Heavy mud removal']},
+{veh:'car',name:'Interior Dry Cleaning',price:199,mins:40,desc:'Deep clean for everything inside your car.',inc:['Full interior vacuum','Dashboard and seat conditioning','Door and boot edge detail','Floor mat deep clean'],exc:['Exterior wash','Underbody wash']},
+{veh:'bike',name:'Bike Wash',price:79,mins:20,desc:'Quick, thorough clean for your two-wheeler.',inc:['Surface dust removal','Full-body foam wash','Eco-friendly low-water rinse','500 GSM microfibre dry','Tyre detailing and clean','Plastic and fibre parts polish'],exc:['Underbody deep clean','Engine bay detailing']}]};
+let orders=[],filter='All',unsub=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ph=p=>{const d=String(p).replace(/\D/g,'');return d.length===10?'91'+d:d};
+function drawOrders(){const td=new Date().toDateString();
+ $('s_new').textContent=orders.filter(o=>o.status==='New').length;$('s_today').textContent=orders.filter(o=>new Date(o.at).toDateString()===td).length;
+ $('s_rev').textContent='₹'+orders.filter(o=>o.status==='Done').reduce((a,o)=>a+(+o.price||0),0);
+ $('chips').innerHTML=['All',...ST].map(c=>`<button class="chip${c===filter?' on':''}" data-f="${c}" type="button">${c}</button>`).join('');
+ const r=orders.filter(o=>filter==='All'||o.status===filter);$('oe').textContent=r.length?'':'No orders here yet.';
+ $('list').innerHTML=r.map(o=>`<div class="card o"><div class="top"><b>${esc(o.name)}</b><span class="tag ${TC[o.status]||'t-n'}">${esc(o.status)}</span></div><p>${esc(o.service)} · ₹${esc(o.price)}</p><p>📍 ${esc(o.addr)}</p><p>🕒 ${esc(o.when||'ASAP')} · placed ${esc(new Date(o.at).toLocaleString())}</p>
+ <div class="acts"><a class="btn sm" href="tel:${esc(o.phone)}">Call</a><a class="btn sm g" href="https://wa.me/${ph(o.phone)}">WhatsApp</a><select data-o="${esc(o.id)}">${ST.map(x=>`<option${x===o.status?' selected':''}>${x}</option>`).join('')}</select></div></div>`).join('')}
+$('chips').onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;drawOrders()}};
+$('list').onchange=e=>{const id=e.target.dataset.o;if(id)updateDoc(doc(db,'orders',id),{status:e.target.value})};
+function drawSvc(){$('wa').value=cfg.wa;$('svc').innerHTML=cfg.services.map((s,i)=>`<details class="card"><summary>${esc(s.name)} · ₹${esc(s.price)}</summary>
+<label>Name</label><input data-i="${i}" data-k="name" value="${esc(s.name)}"><div class="two"><div><label>Price (₹)</label><input data-i="${i}" data-k="price" type="number" inputmode="numeric" value="${esc(s.price)}"></div><div><label>Minutes</label><input data-i="${i}" data-k="mins" type="number" inputmode="numeric" value="${esc(s.mins)}"></div></div>
+<label>Vehicle</label><select data-i="${i}" data-k="veh"><option value="car"${s.veh!=='bike'?' selected':''}>Car</option><option value="bike"${s.veh==='bike'?' selected':''}>Bike</option></select>
+<label>Description</label><input data-i="${i}" data-k="desc" value="${esc(s.desc)}"><label>Included (one per line)</label><textarea rows="5" data-i="${i}" data-k="inc">${esc((s.inc||[]).join('\n'))}</textarea><label>Not included (one per line)</label><textarea rows="3" data-i="${i}" data-k="exc">${esc((s.exc||[]).join('\n'))}</textarea>
+<p><button class="btn o sm" data-del="${i}" type="button">Remove service</button></p></details>`).join('')}
+function pull(){cfg.wa=$('wa').value.replace(/\D/g,'');document.querySelectorAll('#svc [data-k]').forEach(e=>{const s=cfg.services[e.dataset.i],k=e.dataset.k;s[k]=(k==='price'||k==='mins')?Number(e.value)||0:(k==='inc'||k==='exc')?e.value.split('\n').map(x=>x.trim()).filter(Boolean):e.value})}
+$('svc').onclick=e=>{const i=e.target.dataset.del;if(i!==undefined&&confirm('Remove this service?')){pull();cfg.services.splice(i,1);drawSvc()}};
+$('add').onclick=()=>{pull();cfg.services.push({veh:'car',name:'New service',price:0,mins:30,desc:'',inc:[],exc:[]});drawSvc()};
+async function save(m){pull();try{await setDoc(doc(db,'site','config'),cfg);m.textContent='Saved. The website is updated.';setTimeout(()=>m.textContent='',3000);drawSvc()}catch(e){m.innerHTML='<span class="err">Could not save. Log in again.</span>'}}
+$('save').onclick=()=>save($('sm'));$('save2').onclick=()=>save($('sm2'));
+document.querySelector('.tabs').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===e.target));['orders','services','settings'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t))};
+$('li').onclick=async()=>{$('lm').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value);$('pw').value=''}catch(e){$('lm').textContent='Wrong email or password.'}};
+$('out').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+ if(u&&(u.email||'').toLowerCase()!==ADMIN){signOut(auth);return}
+ $('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);
+ if(!u){if(unsub){unsub();unsub=null}return}
+ try{const s=await getDoc(doc(db,'site','config'));if(s.exists()&&s.data().services)cfg=s.data()}catch(e){}drawSvc();
+ if(!unsub)unsub=onSnapshot(collection(db,'orders'),q=>{orders=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);drawOrders()},()=>{})});
+</script></body></html>
