@@ -1,5 +1,5 @@
 body{background:#060a14 radial-gradient(circle at 20% -10%,#1e7bff22,transparent 45%) fixed}
-#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#1e7bff,#5fd0ff);z-index:99}
+#pg.pbar,body>#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#1e7bff,#5fd0ff);z-index:99}
 body .hd{transition:padding .25s,box-shadow .25s}body .hd.sc{padding-top:3px;padding-bottom:3px;box-shadow:0 8px 30px #0009}
 body .lgo{width:150px;height:58px}body .lgo img{width:150px;margin:-13px 0 0 0;mix-blend-mode:screen}
 body .hero{position:relative;overflow:hidden}
